@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR GROWTH STUDIO - Analytics India | Client Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; }
+        .sidebar-glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(24px); border-left: 1px solid rgba(255,255,255,0.1); }
+        .input-dark { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px; color: white; width: 100%; font-size: 14px; }
+        .btn-gradient { background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); transition: transform 0.2s, opacity 0.2s; }
+        .kpi-label { font-size: 10px; font-weight: 800; color: #94a3b8; letter-spacing: 0.1em; text-transform: uppercase; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="p-6 max-w-[1400px] mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 btn-gradient rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+            </div>
+            <span class="text-xl font-extrabold tracking-tighter">OUR GROWTH STUDIO<span class="text-blue-400 font-medium tracking-normal text-sm ml-1 italic">India</span></span>
+        </div>
+        <button onclick="toggleSidebar()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-full text-sm font-bold border border-slate-700 transition-all">
+            Settings & INR Data
+        </button>
+    </nav>
+
+    <main class="p-6 max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <div class="lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="glass p-6 border-l-4 border-l-blue-500">
+                <p class="kpi-label">Total Revenue</p>
+                <h2 id="kpi-revenue" class="text-3xl font-extrabold mt-1 text-white">₹0</h2>
+            </div>
+            <div class="glass p-6">
+                <p class="kpi-label">ROAS (Efficiency)</p>
+                <h2 id="kpi-roas" class="text-3xl font-extrabold mt-1 text-blue-400">0.0x</h2>
+            </div>
+            <div class="glass p-6">
+                <p class="kpi-label">Net Profit (INR)</p>
+                <h2 id="kpi-profit" class="text-3xl font-extrabold mt-1 text-emerald-400">₹0</h2>
+            </div>
+            <div class="glass p-6">
+                <p class="kpi-label">Break-Even ROAS</p>
+                <h2 id="kpi-be-roas" class="text-xl font-bold mt-2 text-slate-400">Target: --</h2>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8 glass p-8">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h3 class="text-lg font-bold">Scaling Trajectory</h3>
+                    <p class="text-sm text-slate-400">Weekly conversion attribution</p>
+                </div>
+            </div>
+            <div class="h-[400px]">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 glass p-8 flex flex-col justify-between">
+            <h3 class="text-lg font-bold mb-6">Unit Economics</h3>
+            <div class="space-y-6 flex-grow">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-400">Net Margin</span>
+                    <span id="label-margin" class="font-bold text-white">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="bar-margin" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+                
+                <div class="p-4 bg-blue-500/5 rounded-2xl border border-blue-500/20">
+                    <p class="text-xs text-blue-400 font-bold uppercase mb-1 italic">Agency Insight</p>
+                    <p id="label-status" class="text-sm font-medium">Loading local data...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside id="sidebar" class="fixed top-0 right-0 h-full w-80 sidebar-glass z-50 translate-x-full transition-transform duration-500 shadow-2xl overflow-y-auto p-8">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-xl font-extrabold">Data Entry (₹)</h2>
+            <button onclick="toggleSidebar()" class="text-slate-500 hover:text-white">✕</button>
+        </div>
+
+        <div class="space-y-8">
+            <section class="pt-6">
+                <h4 class="text-xs font-black text-blue-500 uppercase mb-4">Financial Settings</h4>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2">Total Ad Spend (₹)</label>
+                        <input type="number" id="inp-spend" value="250000" class="input-dark" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2">Sale Price / Unit (₹)</label>
+                        <input type="number" id="inp-price" value="1499" class="input-dark" oninput="calculateAll()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2">COGS + Shipping (₹)</label>
+                        <input type="number" id="inp-cost" value="650" class="input-dark" oninput="calculateAll()">
+                    </div>
+                </div>
+            </section>
+            
+            <section class="pt-6 border-t border-slate-800">
+                <h4 class="text-xs font-black text-blue-500 uppercase mb-4">Weekly Conversions</h4>
+                <div class="space-y-4" id="input-weekly"></div>
+            </section>
+        </div>
+    </aside>
+
+    <script>
+        let myChart;
+        const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'];
+        const initialConversions = [110, 145, 132, 198, 240, 310];
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('translate-x-full');
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
+            gradient.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: [...initialConversions],
+                        borderColor: '#38bdf8',
+                        borderWidth: 4,
+                        fill: true,
+                        backgroundColor: gradient,
+                        tension: 0.4,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { display: false },
+                        x: { grid: { display: false }, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
+
+        function initInputs() {
+            const container = document.getElementById('input-weekly');
+            initialConversions.forEach((val, i) => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">W${i+1} UNITS</label>
+                    <input type="number" value="${val}" class="input-dark" oninput="updateChartData(${i}, this.value)">
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateChartData(index, value) {
+            myChart.data.datasets[0].data[index] = Number(value);
+            myChart.update('none');
+            calculateAll();
+        }
+
+        function calculateAll() {
+            const conversions = myChart.data.datasets[0].data.reduce((a,b) => a + b, 0);
+            const spend = Number(document.getElementById('inp-spend').value);
+            const price = Number(document.getElementById('inp-price').value);
+            const unitCost = Number(document.getElementById('inp-cost').value);
+
+            const revenue = conversions * price;
+            const roas = spend > 0 ? (revenue / spend) : 0;
+            const totalCOGS = conversions * unitCost;
+            const netProfit = revenue - (spend + totalCOGS);
+            const margin = price > 0 ? ((price - unitCost) / price) : 0;
+            const beRoas = margin > 0 ? (1 / margin) : 0;
+
+            // Formatter for Lakhs/Thousands in Indian style
+            const formatINR = (val) => new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(val);
+
+            document.getElementById('kpi-revenue').innerText = formatINR(revenue);
+            document.getElementById('kpi-roas').innerText = `${roas.toFixed(2)}x`;
+            document.getElementById('kpi-profit').innerText = formatINR(netProfit);
+            document.getElementById('kpi-be-roas').innerText = `BE Point: ${beRoas.toFixed(2)}x`;
+            
+            document.getElementById('label-margin').innerText = `${(margin * 100).toFixed(1)}%`;
+            document.getElementById('bar-margin').style.width = `${margin * 100}%`;
+
+            const status = document.getElementById('label-status');
+            if (roas > beRoas) {
+                status.innerText = "Targeting is accurate. High profitability achieved.";
+                status.className = "text-sm font-medium text-emerald-400";
+            } else {
+                status.innerText = "Performance gap detected. Review Ad Creatives.";
+                status.className = "text-sm font-medium text-rose-400";
+            }
+        }
+
+        window.onload = () => {
+            initChart();
+            initInputs();
+            calculateAll();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d0c08"/>
+      <stop offset="100%" style="stop-color:#050505"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E2C27A"/>
+      <stop offset="100%" style="stop-color:#8E6A3A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#C8A15A" stop-opacity="0.25"/>
+      <stop offset="100%" style="stop-color:#C8A15A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="260" fill="url(#glow)"/>
+
+  <!-- faint concentric orbit rings -->
+  <circle cx="300" cy="300" r="220" fill="none" stroke="#C8A15A" stroke-width="1" opacity="0.15"/>
+  <circle cx="300" cy="300" r="150" fill="none" stroke="#C8A15A" stroke-width="1" opacity="0.2"/>
+
+  <!-- connecting lines from center hub to each node -->
+  <g stroke="#C8A15A" stroke-width="1.5" opacity="0.45">
+    <line x1="300" y1="300" x2="180" y2="180"/>
+    <line x1="300" y1="300" x2="420" y2="180"/>
+    <line x1="300" y1="300" x2="150" y2="330"/>
+    <line x1="300" y1="300" x2="450" y2="330"/>
+    <line x1="300" y1="300" x2="230" y2="440"/>
+    <line x1="300" y1="300" x2="370" y2="440"/>
+  </g>
+  <g fill="#C8A15A" opacity="0.6">
+    <circle cx="180" cy="180" r="3"/>
+    <circle cx="420" cy="180" r="3"/>
+    <circle cx="150" cy="330" r="3"/>
+    <circle cx="450" cy="330" r="3"/>
+    <circle cx="230" cy="440" r="3"/>
+    <circle cx="370" cy="440" r="3"/>
+  </g>
+
+  <!-- center hub -->
+  <circle cx="300" cy="300" r="58" fill="#0a0a0a" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M282 292 L268 300 L282 308 M318 292 L332 300 L318 308 M306 284 L294 316"
+        stroke="url(#gold)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- node 1: web dev (code) -->
+  <circle cx="180" cy="180" r="42" fill="#0a0a0a" stroke="#E2C27A" stroke-width="1.5" opacity="0.9"/>
+  <path d="M165 172 L153 180 L165 188 M195 172 L207 180 L195 188 M183 165 L177 195"
+        stroke="#E2C27A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- node 2: ads (megaphone) -->
+  <circle cx="420" cy="180" r="42" fill="#0a0a0a" stroke="#E2C27A" stroke-width="1.5" opacity="0.9"/>
+  <path d="M400 178 L416 172 L438 162 L438 198 L416 188 L400 182 Z" fill="#E2C27A"/>
+  <path d="M400 178 L400 182 L406 184 L408 178 Z" fill="#E2C27A"/>
+  <path d="M428 202 C430 208 428 213 424 216" stroke="#E2C27A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- node 3: e-commerce (cart) -->
+  <circle cx="150" cy="330" r="42" fill="#0a0a0a" stroke="#E2C27A" stroke-width="1.5" opacity="0.9"/>
+  <path d="M128 316 L136 316 L146 342 L168 342 L175 322 L138 322"
+        stroke="#E2C27A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="147" cy="350" r="3.5" fill="#E2C27A"/>
+  <circle cx="166" cy="350" r="3.5" fill="#E2C27A"/>
+
+  <!-- node 4: customer acquisition (target) -->
+  <circle cx="450" cy="330" r="42" fill="#0a0a0a" stroke="#E2C27A" stroke-width="1.5" opacity="0.9"/>
+  <circle cx="450" cy="330" r="20" fill="none" stroke="#E2C27A" stroke-width="2.5"/>
+  <circle cx="450" cy="330" r="11" fill="none" stroke="#E2C27A" stroke-width="2.5"/>
+  <circle cx="450" cy="330" r="3.5" fill="#E2C27A"/>
+
+  <!-- node 5: results-driven (growth arrow) -->
+  <circle cx="230" cy="440" r="42" fill="#0a0a0a" stroke="#E2C27A" stroke-width="1.5" opacity="0.9"/>
+  <path d="M212 452 L226 434 L238 446 L252 424" stroke="#E2C27A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 424 L252 424 L252 436" stroke="#E2C27A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- node 6: analytics (bar chart) -->
+  <circle cx="370" cy="440" r="42" fill="#0a0a0a" stroke="#E2C27A" stroke-width="1.5" opacity="0.9"/>
+  <rect x="354" y="440" width="8" height="18" fill="#E2C27A"/>
+  <rect x="366" y="428" width="8" height="30" fill="#E2C27A"/>
+  <rect x="378" y="434" width="8" height="24" fill="#E2C27A"/>
+
+  <!-- scattered dust particles -->
+  <g fill="#C8A15A" opacity="0.5">
+    <circle cx="90" cy="100" r="1.5"/>
+    <circle cx="520" cy="120" r="1.5"/>
+    <circle cx="80" cy="480" r="1.5"/>
+    <circle cx="530" cy="470" r="1.5"/>
+    <circle cx="300" cy="70" r="1.5"/>
+    <circle cx="300" cy="530" r="1.5"/>
+  </g>
+</svg>

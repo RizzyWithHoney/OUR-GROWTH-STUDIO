@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo GROWTH Dental Care & Implant Centre — Ranchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Syne:wght@300;400;500;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --ink: #080B12;
+  --ink2: #0D1120;
+  --ink3: #111825;
+  --fog: #F0EBE3;
+  --fog2: #D8D1C9;
+  --muted: rgba(240,235,227,0.45);
+  --muted2: rgba(240,235,227,0.18);
+  --cyan: #00C4B4;
+  --cyan-dim: rgba(0,196,180,0.12);
+  --cyan-mid: rgba(0,196,180,0.3);
+  --amber: #E8B86D;
+  --amber-dim: rgba(232,184,109,0.12);
+  --rose: #C4617A;
+  --white: #FAFAF8;
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--ink);
+  color: var(--fog);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ═══════════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════════ */
+#cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  top: 0; left: 0;
+}
+#cursor-dot {
+  width: 7px; height: 7px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+#cursor-ring {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(.23,1,.32,1),
+              height 0.3s cubic-bezier(.23,1,.32,1),
+              opacity 0.3s;
+}
+body:hover #cursor { opacity: 1; }
+
+/* ═══════════════════════════════════════════════
+   NOISE OVERLAY
+═══════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 4rem;
+  background: rgba(8,11,18,0.75);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(240,235,227,0.04);
+  transition: padding 0.4s;
+}
+nav.scrolled {
+  padding: 1rem 4rem;
+  border-bottom-color: rgba(0,196,180,0.1);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--fog);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.nav-logo .accent { color: var(--cyan); font-style: italic; }
+.nav-logo .dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--cyan);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.6)} }
+
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--cyan);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--fog); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+  cursor: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: background 0.3s, color 0.3s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--cyan); color: var(--ink); }
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  padding: 6rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Canvas particle background */
+#heroCanvas {
+  position: absolute;
+  inset: 0; width: 100%; height: 100%;
+  z-index: 0;
+}
+
+/* Diagonal accent line */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -10%; right: 40%;
+  width: 1px; height: 120%;
+  background: linear-gradient(to bottom, transparent, rgba(0,196,180,0.15), transparent);
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2.2rem;
+  animation: fadeSlideUp 0.9s 0.1s both;
+}
+.eyebrow-line {
+  width: 36px; height: 1px;
+  background: var(--cyan);
+}
+.eyebrow-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 5.5vw, 5rem);
+  line-height: 1.06; font-weight: 400;
+  animation: fadeSlideUp 0.9s 0.25s both;
+}
+.hero-h1 .outline {
+  -webkit-text-stroke: 1px var(--fog);
+  color: transparent;
+  display: block;
+}
+.hero-h1 .filled { display: block; }
+.hero-h1 .italic { font-style: italic; color: var(--amber); }
+.hero-h1 .cyan { color: var(--cyan); }
+
+.hero-desc {
+  max-width: 400px;
+  margin-top: 1.8rem;
+  font-size: 0.88rem; line-height: 1.9;
+  color: var(--muted);
+  animation: fadeSlideUp 0.9s 0.4s both;
+}
+
+.hero-cta-row {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin-top: 2.8rem;
+  animation: fadeSlideUp 0.9s 0.55s both;
+}
+.btn-primary-hero {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  padding: 0.9rem 2.2rem;
+  background: var(--cyan);
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border: none; cursor: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: background 0.3s, transform 0.3s;
+  text-decoration: none;
+}
+.btn-primary-hero:hover { background: var(--amber); transform: translateY(-2px); }
+.btn-primary-hero .arrow {
+  display: inline-block; transition: transform 0.3s;
+}
+.btn-primary-hero:hover .arrow { transform: translateX(4px); }
+
+.btn-ghost-hero {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); background: none; border: none; cursor: none;
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+.btn-ghost-hero:hover { color: var(--fog); }
+.btn-ghost-hero::before { content: '↓'; font-size: 0.9rem; }
+
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 4rem; padding-top: 2rem;
+  border-top: 1px solid rgba(240,235,227,0.07);
+  animation: fadeSlideUp 0.9s 0.7s both;
+}
+.stat-block { display: flex; flex-direction: column; gap: 0.2rem; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; color: var(--cyan); font-weight: 400; line-height: 1;
+}
+.stat-lbl {
+  font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* HERO RIGHT — 3D Tooth Visualization */
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; justify-content: center; align-items: center;
+  animation: fadeSlideUp 0.9s 0.3s both;
+}
+
+.tooth-stage {
+  position: relative;
+  width: 360px; height: 460px;
+}
+
+.tooth-svg { width: 100%; height: 100%; }
+
+/* Orbital rings */
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--cyan-mid);
+  top: 50%; left: 50%;
+  transform-origin: center center;
+  animation: orbit 16s linear infinite;
+}
+.orbit-1 {
+  width: 380px; height: 380px;
+  margin-left: -190px; margin-top: -190px;
+  border-color: rgba(0,196,180,0.12);
+  animation-duration: 22s;
+}
+.orbit-2 {
+  width: 280px; height: 280px;
+  margin-left: -140px; margin-top: -140px;
+  border-color: rgba(232,184,109,0.1);
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+.orbit-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  position: absolute; top: -3px; left: calc(50% - 3px);
+}
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Floating info chips */
+.info-chip {
+  position: absolute;
+  background: rgba(13,17,32,0.9);
+  border: 1px solid rgba(0,196,180,0.2);
+  backdrop-filter: blur(12px);
+  padding: 0.75rem 1rem;
+  min-width: 130px;
+}
+.info-chip::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--cyan);
+}
+.chip-1 { top: 5%; right: -8%; animation: chipFloat 5s ease-in-out infinite; }
+.chip-2 { bottom: 22%; left: -14%; animation: chipFloat 6.5s 1s ease-in-out infinite; }
+.chip-3 { top: 48%; right: -16%; animation: chipFloat 4.5s 2s ease-in-out infinite; }
+@keyframes chipFloat {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.chip-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--cyan); display: block; line-height: 1;
+}
+.chip-lbl {
+  font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-top: 0.2rem; display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   MARQUEE TICKER
+═══════════════════════════════════════════════ */
+.ticker-wrap {
+  border-top: 1px solid rgba(240,235,227,0.06);
+  border-bottom: 1px solid rgba(240,235,227,0.06);
+  overflow: hidden;
+  background: rgba(0,196,180,0.03);
+  padding: 0.9rem 0;
+}
+.ticker-track {
+  display: flex; gap: 3.5rem;
+  white-space: nowrap;
+  animation: ticker 25s linear infinite;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 1.2rem;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(240,235,227,0.3);
+  flex-shrink: 0;
+}
+.ticker-item .gem { color: var(--cyan); font-size: 0.4rem; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════════════
+   SERVICES SECTION
+═══════════════════════════════════════════════ */
+.services-section {
+  padding: 8rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.services-section::before {
+  content: 'CARE';
+  position: absolute; right: -2rem; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: 'Playfair Display', serif;
+  font-size: 14rem; font-weight: 700;
+  color: rgba(240,235,227,0.015);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 5rem;
+}
+.section-meta { display: flex; flex-direction: column; gap: 0.5rem; }
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cyan);
+}
+.section-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 400; line-height: 1.2;
+}
+.section-h2 em { font-style: italic; color: var(--amber); }
+.section-counter {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem; font-weight: 700; line-height: 1;
+  color: rgba(240,235,227,0.04);
+}
+
+/* Horizontal service list */
+.services-list {
+  display: flex; flex-direction: column;
+  gap: 1px;
+  background: rgba(240,235,227,0.05);
+}
+.service-row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto 180px;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 2.5rem;
+  background: var(--ink);
+  border-left: 2px solid transparent;
+  transition: background 0.4s, border-color 0.4s;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+.service-row::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--cyan-dim), transparent);
+  opacity: 0; transition: opacity 0.4s;
+  pointer-events: none;
+}
+.service-row:hover {
+  background: var(--ink2);
+  border-left-color: var(--cyan);
+}
+.service-row:hover::after { opacity: 1; }
+.service-row:hover .srv-num { color: var(--cyan); }
+.service-row:hover .srv-arrow { opacity: 1; transform: translateX(0); }
+.service-row:hover .srv-tag { border-color: rgba(0,196,180,0.3); color: var(--cyan); }
+
+.srv-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: rgba(240,235,227,0.1);
+  transition: color 0.4s; text-align: right;
+}
+.srv-body {}
+.srv-name {
+  font-size: 1.05rem; font-weight: 400; letter-spacing: 0.01em;
+  margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.6rem;
+}
+.srv-sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.srv-arrow {
+  font-size: 1rem;
+  opacity: 0; transform: translateX(-8px);
+  transition: opacity 0.3s, transform 0.3s;
+  color: var(--cyan);
+}
+.srv-tag {
+  font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+  border: 1px solid rgba(240,235,227,0.1);
+  padding: 0.35rem 0.9rem;
+  color: rgba(240,235,227,0.3);
+  text-align: center;
+  transition: border-color 0.4s, color 0.4s;
+  justify-self: end;
+}
+
+/* ═══════════════════════════════════════════════
+   WHY US — BENTO GRID
+═══════════════════════════════════════════════ */
+.why-section {
+  padding: 8rem 4rem;
+  background: var(--ink2);
+  position: relative;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 1px;
+  background: rgba(240,235,227,0.05);
+  margin-top: 4rem;
+}
+
+.bento-cell {
+  background: var(--ink2);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+.bento-cell:hover { background: var(--ink3); }
+
+/* Span definitions */
+.bc-1 { grid-column: span 5; grid-row: span 2; }
+.bc-2 { grid-column: span 4; }
+.bc-3 { grid-column: span 3; }
+.bc-4 { grid-column: span 4; }
+.bc-5 { grid-column: span 3; }
+.bc-6 { grid-column: span 7; }
+
+.bc-accent-top::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--cyan);
+}
+.bc-accent-amber::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--amber);
+}
+
+.bc-big-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem; font-weight: 400;
+  color: var(--cyan); line-height: 1;
+  display: block; margin-bottom: 0.5rem;
+}
+.bc-big-num.amber { color: var(--amber); }
+
+.bc-label {
+  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.5rem; display: block;
+}
+.bc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 400; line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.bc-body {
+  font-size: 0.8rem; line-height: 1.8; color: var(--muted);
+}
+.bc-body strong { color: var(--fog); font-weight: 400; }
+
+/* Large review card */
+.review-pile {
+  display: flex; flex-direction: column; gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+.mini-review {
+  background: rgba(240,235,227,0.03);
+  border: 1px solid rgba(240,235,227,0.06);
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--cyan);
+  transition: transform 0.3s, background 0.3s;
+  cursor: none;
+}
+.mini-review:hover { transform: translateX(4px); background: rgba(0,196,180,0.04); }
+.mini-review-stars { color: var(--amber); font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+.mini-review-text {
+  font-size: 0.75rem; line-height: 1.6; color: var(--muted);
+  font-style: italic;
+}
+.mini-review-author {
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cyan); margin-top: 0.5rem;
+}
+
+/* Hours grid */
+.hours-grid {
+  display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem;
+}
+.hour-row {
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(240,235,227,0.05);
+  color: var(--muted);
+}
+.hour-row .day { color: var(--fog); }
+.hour-row .time { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--cyan); }
+
+/* Pill tags */
+.pill-cluster {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem;
+}
+.pill {
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(240,235,227,0.1);
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+  transition: border-color 0.3s, color 0.3s;
+}
+.pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* ═══════════════════════════════════════════════
+   TEAM SECTION
+═══════════════════════════════════════════════ */
+.team-section {
+  padding: 8rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(240,235,227,0.05);
+  margin-top: 4rem;
+}
+.team-card {
+  background: var(--ink);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+  cursor: none;
+}
+.team-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 2px; background: var(--cyan);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.4s;
+}
+.team-card:hover { background: var(--ink2); }
+.team-card:hover::before { transform: scaleY(1); }
+
+.doc-initial {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--cyan-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-style: italic;
+  color: var(--cyan);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.doc-initial::after {
+  content: '';
+  position: absolute; top: -4px; right: -4px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--ink);
+}
+.doc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+.doc-title {
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 1.2rem;
+}
+.doc-bio { font-size: 0.82rem; line-height: 1.8; color: var(--muted); max-width: 340px; }
+.doc-spec {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+}
+.spec-tag {
+  padding: 0.3rem 0.8rem;
+  background: var(--cyan-dim);
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cyan);
+}
+
+/* ═══════════════════════════════════════════════
+   CONTACT SECTION
+═══════════════════════════════════════════════ */
+.contact-section {
+  padding: 8rem 4rem;
+  background: var(--ink2);
+  position: relative;
+  overflow: hidden;
+}
+.contact-section::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,196,180,0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 4rem;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+.contact-card {
+  display: flex; align-items: flex-start; gap: 1.5rem;
+  padding: 1.8rem;
+  border: 1px solid rgba(240,235,227,0.06);
+  position: relative; overflow: hidden;
+  transition: border-color 0.4s, background 0.4s;
+  cursor: none;
+}
+.contact-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 1px; background: var(--cyan);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.4s;
+}
+.contact-card:hover {
+  border-color: rgba(0,196,180,0.2);
+  background: rgba(0,196,180,0.03);
+}
+.contact-card:hover::before { transform: scaleY(1); }
+
+.cc-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 1px solid rgba(0,196,180,0.2);
+  display: flex; align-items: center; justify-content: center;
+}
+.cc-icon svg { width: 20px; height: 20px; }
+
+.cc-type {
+  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 0.4rem;
+}
+.cc-value { font-size: 0.9rem; line-height: 1.6; color: var(--fog); }
+.cc-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* CTA form side */
+.contact-cta {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.contact-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 400; line-height: 1.2;
+}
+.contact-cta-title em { font-style: italic; color: var(--amber); }
+.contact-cta-sub { font-size: 0.82rem; line-height: 1.8; color: var(--muted); }
+
+.cta-buttons { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+.cta-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  border: 1px solid rgba(240,235,227,0.1);
+  color: var(--fog); text-decoration: none;
+  font-size: 0.78rem; letter-spacing: 0.08em;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+  cursor: none;
+}
+.cta-btn:hover { border-color: var(--cyan); background: rgba(0,196,180,0.05); color: var(--cyan); }
+.cta-btn .arr { font-size: 1rem; transition: transform 0.3s; }
+.cta-btn:hover .arr { transform: translateX(4px); }
+.cta-btn.primary {
+  background: var(--cyan); border-color: var(--cyan); color: var(--ink); font-weight: 700;
+}
+.cta-btn.primary:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+
+.map-embed {
+  margin-top: 1.5rem;
+  border: 1px solid rgba(240,235,227,0.08);
+  overflow: hidden;
+  height: 200px;
+  position: relative;
+}
+.map-placeholder {
+  width: 100%; height: 100%;
+  background: var(--ink3);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.8rem;
+}
+.map-pin-svg { color: var(--cyan); }
+.map-addr {
+  font-size: 0.75rem; color: var(--muted); text-align: center; line-height: 1.6;
+}
+
+/* Rating bar */
+.rating-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--amber-dim);
+  border: 1px solid rgba(232,184,109,0.15);
+  margin-top: 1.5rem;
+}
+.stars-block { color: var(--amber); font-size: 0.9rem; letter-spacing: 3px; }
+.rating-info { font-size: 0.75rem; color: var(--muted); }
+.rating-info strong { color: var(--amber); font-weight: 400; }
+
+/* ═══════════════════════════════════════════════
+   SOCIAL STRIP
+═══════════════════════════════════════════════ */
+.social-strip {
+  display: flex;
+  border-top: 1px solid rgba(240,235,227,0.06);
+  border-bottom: 1px solid rgba(240,235,227,0.06);
+}
+.social-link {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+  padding: 1.3rem;
+  border-right: 1px solid rgba(240,235,227,0.06);
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+  cursor: none;
+}
+.social-link:last-child { border-right: none; }
+.social-link:hover { background: rgba(0,196,180,0.05); color: var(--cyan); }
+.social-link svg { width: 16px; height: 16px; }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  padding: 2rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: var(--fog);
+}
+.footer-logo span { color: var(--cyan); font-style: italic; }
+.footer-center {
+  font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted);
+  text-align: center;
+}
+.footer-right {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; color: rgba(240,235,227,0.2);
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(.23,1,.32,1), transform 0.7s cubic-bezier(.23,1,.32,1);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  nav { padding: 1.2rem 2rem; }
+  .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; text-align: center; }
+  .hero-eyebrow { justify-content: center; }
+  .hero-cta-row { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-right { display: none; }
+  .hero-desc { margin: 1.8rem auto 0; }
+  .services-section { padding: 5rem 2rem; }
+  .services-section::before { display: none; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .service-row { grid-template-columns: 50px 1fr; padding: 1.5rem; gap: 1rem; }
+  .srv-tag { display: none; }
+  .why-section { padding: 5rem 2rem; }
+  .bento-grid { grid-template-columns: 1fr 1fr; }
+  .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6 { grid-column: span 1; grid-row: span 1; }
+  .bc-1 { grid-column: span 2; }
+  .bc-6 { grid-column: span 2; }
+  .team-section { padding: 5rem 2rem; }
+  .team-grid { grid-template-columns: 1fr; }
+  .contact-section { padding: 5rem 2rem; }
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .social-strip { flex-wrap: wrap; }
+  .social-link { min-width: 50%; border-bottom: 1px solid rgba(240,235,227,0.06); }
+  footer { padding: 1.5rem 2rem; justify-content: center; text-align: center; }
+  .nav-links { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero-h1 { font-size: 2.6rem; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .bc-1,.bc-6 { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+</div>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">
+    <div class="dot"></div>
+    Demo OUR GROWTH <span class="accent">Dental</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Doctors</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/91xxxxxxxx" target="_blank">Book Appointment</a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Ranchi's Premier Dental Studio</span>
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="outline">Transform</span>
+      <span class="filled">your <span class="italic">smile.</span></span>
+      <span class="filled">Transform your <span class="cyan">life.</span></span>
+    </h1>
+
+    <p class="hero-desc">
+      Where precision dentistry meets artistry. Modern implants, pain-free RCT, and complete cosmetic care — in the heart of Doranda, Ranchi. Open 7 days a week.
+    </p>
+
+    <div class="hero-cta-row">
+      <a class="btn-primary-hero" href="https://wa.me/91xxxxxxxx" target="_blank">
+        Book a Visit <span class="arrow">→</span>
+      </a>
+      <a class="btn-ghost-hero" href="#services">Explore services</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-block">
+        <span class="stat-num">5.0</span>
+        <span class="stat-lbl">Google Rating</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num">140+</span>
+        <span class="stat-lbl">Verified Reviews</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num">7</span>
+        <span class="stat-lbl">Days a Week</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="tooth-stage">
+      <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+      <div class="orbit orbit-2"><div class="orbit-dot" style="background:var(--amber)"></div></div>
+
+      <svg class="tooth-svg" viewBox="0 0 360 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- ambient glow -->
+        <circle cx="180" cy="220" r="150" fill="rgba(0,196,180,0.04)"/>
+
+        <!-- outer rings -->
+        <circle cx="180" cy="220" r="130" stroke="rgba(0,196,180,0.07)" stroke-width="1"/>
+        <circle cx="180" cy="220" r="100" stroke="rgba(232,184,109,0.06)" stroke-width="1"/>
+
+        <!-- rotating dash ring (done via JS) -->
+        <circle id="dashRing" cx="180" cy="220" r="118" stroke="rgba(0,196,180,0.14)" stroke-width="1" stroke-dasharray="5 12"/>
+
+        <!-- tooth main shape -->
+        <path d="
+          M180 80
+          C145 80 115 102 108 132
+          C100 165 104 192 110 214
+          C116 236 112 262 115 288
+          C118 315 126 345 137 366
+          C145 382 158 387 168 382
+          C175 379 179 370 180 355
+          C181 370 185 379 192 382
+          C202 387 215 382 223 366
+          C234 345 242 315 245 288
+          C248 262 244 236 250 214
+          C256 192 260 165 252 132
+          C245 102 215 80 180 80Z
+        " fill="rgba(0,196,180,0.05)" stroke="rgba(0,196,180,0.35)" stroke-width="1"/>
+
+        <!-- tooth highlight stroke -->
+        <path d="M162 94 C145 104 128 126 124 150 C120 170 122 192 126 210" stroke="rgba(0,196,180,0.5)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+        <!-- center divider -->
+        <line x1="180" y1="82" x2="180" y2="380" stroke="rgba(240,235,227,0.05)" stroke-width="1" stroke-dasharray="4 10"/>
+
+        <!-- cusp indicators -->
+        <circle cx="158" cy="218" r="4" fill="rgba(0,196,180,0.6)"/>
+        <circle cx="180" cy="212" r="4" fill="rgba(232,184,109,0.7)"/>
+        <circle cx="202" cy="218" r="4" fill="rgba(0,196,180,0.6)"/>
+
+        <!-- scan line (animated via JS) -->
+        <line id="scanLine" x1="108" y1="220" x2="252" y2="220" stroke="rgba(0,196,180,0.3)" stroke-width="1"/>
+
+        <!-- crosshair -->
+        <circle cx="180" cy="220" r="10" stroke="rgba(0,196,180,0.4)" stroke-width="1"/>
+        <line x1="170" y1="220" x2="190" y2="220" stroke="rgba(0,196,180,0.6)" stroke-width="1"/>
+        <line x1="180" y1="210" x2="180" y2="230" stroke="rgba(0,196,180,0.6)" stroke-width="1"/>
+
+        <!-- corner brackets -->
+        <path d="M115 100 L100 100 L100 115" stroke="rgba(0,196,180,0.3)" stroke-width="1" fill="none"/>
+        <path d="M245 100 L260 100 L260 115" stroke="rgba(0,196,180,0.3)" stroke-width="1" fill="none"/>
+        <path d="M115 340 L100 340 L100 325" stroke="rgba(0,196,180,0.3)" stroke-width="1" fill="none"/>
+        <path d="M245 340 L260 340 L260 325" stroke="rgba(0,196,180,0.3)" stroke-width="1" fill="none"/>
+      </svg>
+
+      <!-- floating chips -->
+      <div class="info-chip chip-1">
+        <span class="chip-num">5.0★</span>
+        <span class="chip-lbl">Google Rating</span>
+      </div>
+      <div class="info-chip chip-2">
+        <span class="chip-num">140+</span>
+        <span class="chip-lbl">Happy patients</span>
+      </div>
+      <div class="info-chip chip-3">
+        <span class="chip-num">10–8</span>
+        <span class="chip-lbl">Open daily</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="gem">✦</span>Dental Implants</span>
+    <span class="ticker-item"><span class="gem">✦</span>Root Canal Treatment</span>
+    <span class="ticker-item"><span class="gem">✦</span>Teeth Whitening</span>
+    <span class="ticker-item"><span class="gem">✦</span>Orthodontics & Aligners</span>
+    <span class="ticker-item"><span class="gem">✦</span>Paediatric Dentistry</span>
+    <span class="ticker-item"><span class="gem">✦</span>Crowns & Ceramic Caps</span>
+    <span class="ticker-item"><span class="gem">✦</span>Cosmetic Dentistry</span>
+    <span class="ticker-item"><span class="gem">✦</span>Pain-Free Procedures</span>
+    <span class="ticker-item"><span class="gem">✦</span>Dental Implants</span>
+    <span class="ticker-item"><span class="gem">✦</span>Root Canal Treatment</span>
+    <span class="ticker-item"><span class="gem">✦</span>Teeth Whitening</span>
+    <span class="ticker-item"><span class="gem">✦</span>Orthodontics & Aligners</span>
+    <span class="ticker-item"><span class="gem">✦</span>Paediatric Dentistry</span>
+    <span class="ticker-item"><span class="gem">✦</span>Crowns & Ceramic Caps</span>
+    <span class="ticker-item"><span class="gem">✦</span>Cosmetic Dentistry</span>
+    <span class="ticker-item"><span class="gem">✦</span>Pain-Free Procedures</span>
+  </div>
+</div>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section class="services-section" id="services">
+  <div class="section-header reveal">
+    <div class="section-meta">
+      <span class="section-tag">What we offer</span>
+      <h2 class="section-h2">Complete care for<br>every <em>smile</em></h2>
+    </div>
+    <div class="section-counter">06</div>
+  </div>
+
+  <div class="services-list">
+    <div class="service-row reveal">
+      <span class="srv-num">01</span>
+      <div class="srv-body">
+        <div class="srv-name">Dental Implants <span class="srv-arrow">→</span></div>
+        <div class="srv-sub">Permanent, natural-looking tooth replacement using state-of-the-art implant technology</div>
+      </div>
+      <span class="srv-tag">Flagship</span>
+    </div>
+    <div class="service-row reveal reveal-delay-1">
+      <span class="srv-num">02</span>
+      <div class="srv-body">
+        <div class="srv-name">Root Canal (RCT) <span class="srv-arrow">→</span></div>
+        <div class="srv-sub">Pain-free treatment completed with precision and speed — preserve your natural tooth</div>
+      </div>
+      <span class="srv-tag">Most Requested</span>
+    </div>
+    <div class="service-row reveal reveal-delay-2">
+      <span class="srv-num">03</span>
+      <div class="srv-body">
+        <div class="srv-name">Teeth Whitening <span class="srv-arrow">→</span></div>
+        <div class="srv-sub">Professional-grade brightening treatments for a radiant smile in a single session</div>
+      </div>
+      <span class="srv-tag">Cosmetic</span>
+    </div>
+    <div class="service-row reveal reveal-delay-3">
+      <span class="srv-num">04</span>
+      <div class="srv-body">
+        <div class="srv-name">Orthodontics <span class="srv-arrow">→</span></div>
+        <div class="srv-sub">Aligners, braces, and retainers — gentle correction for children and adults alike</div>
+      </div>
+      <span class="srv-tag">Corrective</span>
+    </div>
+    <div class="service-row reveal">
+      <span class="srv-num">05</span>
+      <div class="srv-body">
+        <div class="srv-name">Child Dentistry <span class="srv-arrow">→</span></div>
+        <div class="srv-sub">Gentle, anxiety-free care for children — building healthy habits from the very start</div>
+      </div>
+      <span class="srv-tag">Paediatric</span>
+    </div>
+    <div class="service-row reveal reveal-delay-1">
+      <span class="srv-num">06</span>
+      <div class="srv-body">
+        <div class="srv-name">Crowns & Caps <span class="srv-arrow">→</span></div>
+        <div class="srv-sub">Custom ceramic restorations that restore strength, function, and aesthetic beauty</div>
+      </div>
+      <span class="srv-tag">Restorative</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WHY US — BENTO ══════════════ -->
+<section class="why-section" id="about">
+  <div class="section-header reveal">
+    <div class="section-meta">
+      <span class="section-tag">Why Demo clinic</span>
+      <h2 class="section-h2">Care that goes<br><em>beyond the chair</em></h2>
+    </div>
+  </div>
+
+  <div class="bento-grid">
+
+    <!-- Big review cell -->
+    <div class="bento-cell bc-1 bc-accent-top reveal">
+      <span class="bc-label">Patient voices</span>
+      <h3 class="bc-title">What our patients say</h3>
+      <div class="review-pile">
+        <div class="mini-review">
+          <div class="mini-review-stars">★★★★★</div>
+          <p class="mini-review-text">"Dr. IMSHER handled my RCT very efficiently. He's skilled, professional, and makes you feel completely comfortable throughout."</p>
+          <div class="mini-review-author">— Verified Google Review</div>
+        </div>
+        <div class="mini-review">
+          <div class="mini-review-stars">★★★★★</div>
+          <p class="mini-review-text">"Best facilities — modern equipment, pain free and great expertise in handling child patients. Hygiene maintained properly."</p>
+          <div class="mini-review-author">— Verified Google Review</div>
+        </div>
+        <div class="mini-review">
+          <div class="mini-review-stars">★★★★★</div>
+          <p class="mini-review-text">"Now I can smile without any hesitation. Thank you Dr. Gitasree — truly life-changing treatment!"</p>
+          <div class="mini-review-author">— Verified Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating stat -->
+    <div class="bento-cell bc-2 bc-accent-top reveal reveal-delay-1">
+      <span class="bc-label">Google Rating</span>
+      <span class="bc-big-num">5.0★</span>
+      <p class="bc-body">Perfect score across <strong>140+ verified reviews</strong> — a testament to consistent, compassionate care.</p>
+    </div>
+
+    <!-- Hours -->
+    <div class="bento-cell bc-3 reveal reveal-delay-2">
+      <span class="bc-label">Opening hours</span>
+      <div class="hours-grid">
+        <div class="hour-row"><span class="day">Mon – Fri</span><span class="time">10:00–20:00</span></div>
+        <div class="hour-row"><span class="day">Saturday</span><span class="time">10:00–20:00</span></div>
+        <div class="hour-row"><span class="day">Sunday</span><span class="time">10:00–20:00</span></div>
+      </div>
+    </div>
+
+    <!-- Modern equipment -->
+    <div class="bento-cell bc-4 reveal">
+      <span class="bc-label">Technology</span>
+      <span class="bc-big-num amber">∞</span>
+      <p class="bc-body">State-of-the-art equipment for precision treatments with minimal discomfort.</p>
+    </div>
+
+    <!-- Hygiene -->
+    <div class="bento-cell bc-5 bc-accent-amber reveal reveal-delay-1">
+      <span class="bc-label">Standard</span>
+      <h3 class="bc-title" style="font-size:1.1rem">Hygiene First, Always</h3>
+      <p class="bc-body" style="font-size:0.75rem">Strict sterilization & clean, pleasant atmosphere.</p>
+    </div>
+
+    <!-- Specialties pill cloud -->
+    <div class="bento-cell bc-6 reveal reveal-delay-2">
+      <span class="bc-label">Our specialties</span>
+      <div class="pill-cluster">
+        <span class="pill">Implantology</span>
+        <span class="pill">Endodontics</span>
+        <span class="pill">Cosmetic Dentistry</span>
+        <span class="pill">Orthodontics</span>
+        <span class="pill">Paediatric Care</span>
+        <span class="pill">Prosthodontics</span>
+        <span class="pill">Oral Surgery</span>
+        <span class="pill">Periodontics</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ TEAM ══════════════ -->
+<section class="team-section" id="team">
+  <div class="section-header reveal">
+    <div class="section-meta">
+      <span class="section-tag">Our doctors</span>
+      <h2 class="section-h2">Meet the <em>specialists</em></h2>
+    </div>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="doc-initial">V</div>
+      <div class="doc-name">Dr. OUR GROWTH</div>
+      <div class="doc-title">Lead Implantologist & Endodontist</div>
+      <p class="doc-bio">Renowned for his gentle, highly efficient approach to root canal therapy and dental implants. Dr. Vivek's patients consistently highlight his ability to make even complex procedures feel completely comfortable and pain-free.</p>
+      <div class="doc-spec">
+        <span class="spec-tag">Dental Implants</span>
+        <span class="spec-tag">Root Canal</span>
+        <span class="spec-tag">Oral Surgery</span>
+      </div>
+    </div>
+
+    <div class="team-card reveal reveal-delay-2">
+      <div class="doc-initial" style="border-color:rgba(232,184,109,0.3); color:var(--amber)">G</div>
+      <div class="doc-name">Dr. STUDIO</div>
+      <div class="doc-title">Cosmetic & Restorative Specialist</div>
+      <p class="doc-bio">Celebrated for transforming smiles with a masterful eye for aesthetics. Dr. Gitasree specializes in cosmetic work and restorative treatments, helping patients rediscover the confidence of a beautiful, healthy smile.</p>
+      <div class="doc-spec">
+        <span class="spec-tag" style="background:rgba(232,184,109,0.1); color:var(--amber)">Cosmetic Dentistry</span>
+        <span class="spec-tag" style="background:rgba(232,184,109,0.1); color:var(--amber)">Crowns & Veneers</span>
+        <span class="spec-tag" style="background:rgba(232,184,109,0.1); color:var(--amber)">Whitening</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="contact-section" id="contact">
+  <div class="section-header reveal">
+    <div class="section-meta">
+      <span class="section-tag">Get in touch</span>
+      <h2 class="section-h2">Your perfect smile<br>starts <em>here</em></h2>
+    </div>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+
+      <div class="contact-card reveal" onclick="window.open('tel:+91XXXXXXXXX')">
+        <div class="cc-icon">
+          <svg viewBox="0 0 20 20" fill="none" stroke="rgba(0,196,180,0.8)" stroke-width="1.3">
+            <path d="M3 4a1 1 0 011-1h3l1.5 4-2 1.5c1 2 2.5 3.5 4.5 4.5L12.5 11l4 1.5v3a1 1 0 01-1 1C7 17 3 11 3 4z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cc-type">Phone & WhatsApp</div>
+          <div class="cc-value">+91 XXXXXXXXX</div>
+          <div class="cc-sub">Available during clinic hours</div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal reveal-delay-1">
+        <div class="cc-icon">
+          <svg viewBox="0 0 20 20" fill="none" stroke="rgba(0,196,180,0.8)" stroke-width="1.3">
+            <path d="M10 2C6.5 2 4 4.5 4 8c0 5 6 10 6 10s6-5 6-10c0-2.8-2.2-5-5-5z M10 5a3 3 0 110 6 3 3 0 010-6z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cc-type">Our Location</div>
+          <div class="cc-value">Xyz, XXXXXXXX<br>Ranchi — 8340xx</div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="cc-icon">
+          <svg viewBox="0 0 20 20" fill="none" stroke="rgba(0,196,180,0.8)" stroke-width="1.3">
+            <circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cc-type">Opening Hours</div>
+          <div class="cc-value">Monday – Sunday</div>
+          <div class="cc-sub">10:00 AM – 8:00 PM · Open every day</div>
+        </div>
+      </div>
+
+      <div class="rating-bar reveal">
+        <span class="stars-block">★★★★★</span>
+        <div class="rating-info">
+          <strong>5.0 / 5.0</strong> &nbsp;·&nbsp; 140+ reviews on Google My Business
+        </div>
+      </div>
+
+    </div>
+
+    <div class="contact-cta reveal reveal-delay-1">
+      <h3 class="contact-cta-title">Ready to book<br>your <em>appointment?</em></h3>
+      <p class="contact-cta-sub">Reach out via WhatsApp for the fastest response, or find us on Google Maps for directions to our Doranda clinic.</p>
+
+      <div class="cta-buttons">
+        <a class="cta-btn primary" href="https://wa.me/9170XXXXXXXXX" target="_blank">
+          Book via WhatsApp <span class="arr">→</span>
+        </a>
+        <a class="cta-btn" href="https://www.google.com/maps/place/Demo+Imsher+Dental+Care+and+Implant+Centre" target="_blank">
+          Get Directions on Google Maps <span class="arr">→</span>
+        </a>
+        <a class="cta-btn" href="https://www.instagram.com/Imsher.ranchi/" target="_blank">
+          Follow on Instagram <span class="arr">→</span>
+        </a>
+        <a class="cta-btn" href="https://www.facebook.com/p//" target="_blank">
+          Like us on Facebook <span class="arr">→</span>
+        </a>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="map-embed">
+        <div class="map-placeholder">
+          <svg class="map-pin-svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3C10.477 3 6 7.477 6 13c0 8 10 18 10 18s10-10 10-18c0-5.523-4.477-10-10-10zm0 13a4 4 0 110-8 4 4 0 010 8z" fill="rgba(0,196,180,0.6)" stroke="rgba(0,196,180,0.9)" stroke-width="1"/>
+          </svg>
+          <p class="map-addr">Xyz, <br>Ranchi, Jharkhand 8340XX</p>
+          <a href="https://www.google.com/maps/place" target="_blank" style="font-size:0.65rem;color:var(--cyan);letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;margin-top:0.4rem">Open in Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SOCIAL STRIP ══════════════ -->
+<div class="social-strip">
+  <a class="social-link" href="https://www.Imsher/" target="_blank">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="1" y="1" width="14" height="14" rx="3.5"/>
+      <circle cx="8" cy="8" r="3"/>
+      <circle cx="12" cy="4" r="0.7" fill="currentColor" stroke="none"/>
+    </svg>
+    Instagram — @Imsher.ranchi
+  </a>
+  <a class="social-link" href="https://www.facebook.com/p//" target="_blank">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M12 2h-2a3 3 0 00-3 3v2H5v3h2v6h3v-6h2l1-3h-3V5a1 1 0 011-1h2V2z"/>
+    </svg>
+    Facebook — Demo Imsher
+  </a>
+  <a class="social-link" href="https://wa.me/91XXX" target="_blank">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="8" cy="8" r="6.5"/>
+      <path d="M5.5 5.5c.3.7 1 2 2 3 1 1 2.3 1.7 3 2" stroke-linecap="round"/>
+    </svg>
+    WhatsApp — +91 70049 55762
+  </a>
+  <a class="social-link" href="https://www.google.com/maps/" target="_blank">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M8 1C5.2 1 3 3.2 3 6c0 4 5 9 5 9s5-5 5-9c0-2.8-2.2-5-5-5z"/>
+      <circle cx="8" cy="6" r="1.8"/>
+    </svg>
+    Google Maps — Find us
+  </a>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">Demo OUR GROWTH <span>Dental</span> Care &amp; Implant Centre</div>
+  <div class="footer-center">Ranchi, Jharkhand 834002 · Open 7 days</div>
+  <div class="footer-right">© 2026 Demo OUR GROWTH Dental<br>All rights reserved</div>
+</footer>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+/* ── Custom Cursor ── */
+const cur = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+});
+
+(function animCursor() {
+  rx += (mx - rx) * 0.11;
+  ry += (my - ry) * 0.11;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+
+document.querySelectorAll('a, button, .service-row, .team-card, .contact-card, .mini-review').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width = '60px'; ring.style.height = '60px'; ring.style.opacity = '0.4';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '38px'; ring.style.height = '38px'; ring.style.opacity = '1';
+  });
+});
+
+/* ── Navbar shrink on scroll ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── Hero Canvas — particle constellation ── */
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+
+function resize() {
+  W = canvas.width = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+resize(); window.addEventListener('resize', resize);
+
+for (let i = 0; i < 60; i++) pts.push({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  vx: (Math.random() - 0.5) * 0.35,
+  vy: (Math.random() - 0.5) * 0.35,
+  r: Math.random() * 1.5 + 0.4,
+  o: Math.random() * 0.4 + 0.1
+});
+
+(function drawCanvas() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,196,180,${p.o})`; ctx.fill();
+  });
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 110) {
+        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.strokeStyle = `rgba(0,196,180,${0.06 * (1 - d / 110)})`;
+        ctx.lineWidth = 0.5; ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawCanvas);
+})();
+
+/* ── Tooth scan line animation ── */
+const scanLine = document.getElementById('scanLine');
+let scanY = 82, scanDir = 1;
+(function animScan() {
+  scanY += scanDir * 0.7;
+  if (scanY > 370 || scanY < 82) scanDir *= -1;
+  if (scanLine) { scanLine.setAttribute('y1', scanY); scanLine.setAttribute('y2', scanY); }
+  requestAnimationFrame(animScan);
+})();
+
+/* ── Rotating dash ring ── */
+const dashRing = document.getElementById('dashRing');
+let dashAngle = 0;
+(function animDash() {
+  dashAngle += 0.25;
+  if (dashRing) dashRing.setAttribute('transform', `rotate(${dashAngle},180,220)`);
+  requestAnimationFrame(animDash);
+})();
+
+/* ── Scroll reveal ── */
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>

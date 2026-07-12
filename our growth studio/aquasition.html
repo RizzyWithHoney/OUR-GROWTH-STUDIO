@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR GROWTH STUDIO Customer Acquisition Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1c1c1c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .slide-wrapper { width: 100%; max-width: 1000px; }
+
+  .slide {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+  .slide.active { display: block; }
+
+  /* ============================================================
+     FONT helpers
+  ============================================================ */
+  .arial-black {
+    font-family: 'Arial Black', 'Arial Bold', Arial, sans-serif;
+    font-weight: 900;
+  }
+  .calibri { font-family: Calibri, 'Trebuchet MS', sans-serif; }
+
+  /* ============================================================
+     SLIDE 1 – ACQUISITION CHANNELS
+     bg: #edf0f4  title: #1b3d6f
+     cards: white, border-left #f0a500
+     card-title: #1b3d6f bold  card-body: #888
+  ============================================================ */
+  #s1 { background: #edf0f4; }
+
+  #s1 .t {
+    position: absolute;
+    top: 4.5%;
+    left: 3.5%;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    color: #1b3d6f;
+    text-transform: uppercase;
+    font-size: 7.8vw;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  #s1 .grid {
+    position: absolute;
+    top: 27%;
+    left: 3%;
+    right: 3%;
+    bottom: 4%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.8%;
+  }
+
+  #s1 .card {
+    background: #fff;
+    border-left: 5px solid #f0a500;
+    padding: 5% 5% 5% 6%;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  #s1 .card h3 {
+    font-family: Calibri, sans-serif;
+    font-weight: 700;
+    font-size: 1.6vw;
+    color: #1b3d6f;
+    margin-bottom: 5%;
+  }
+
+  #s1 .card p {
+    font-family: Calibri, sans-serif;
+    font-size: 1.25vw;
+    color: #888;
+    line-height: 1.45;
+  }
+
+  /* ============================================================
+     SLIDE 2 – CUSTOMER ACQUISITION FUNNEL
+     bg: white  title: #1b3d6f
+     funnel: 5 stacked bars narrowing downward, each centered
+       AWARENESS    – #e14828 (red-orange), full width
+       INTEREST     – #f0a500 (amber)
+       CONSIDERATION– #1b3d6f (navy)
+       INTENT       – #3aac6e (green)
+       PURCHASE     – #8e5cc0 (purple)
+  ============================================================ */
+  #s2 { background: #fff; }
+
+  #s2 .t {
+    position: absolute;
+    top: 2%;
+    left: 3.5%;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    color: #1b3d6f;
+    text-transform: uppercase;
+    font-size: 7.8vw;
+    line-height: 1.0;
+  }
+
+  #s2 .funnel {
+    position: absolute;
+    top: 34%;
+    left: 3%;
+    right: 3%;
+    bottom: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 1%;
+  }
+
+  .fr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 1.5% 3%;
+    align-self: center;
+    flex: 1;
+  }
+
+  .fr .fl {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.7vw;
+    letter-spacing: 0.04em;
+  }
+
+  .fr .fd {
+    font-family: Calibri, sans-serif;
+    font-size: 1.15vw;
+    margin-top: 0.5%;
+    line-height: 1.3;
+    color: rgba(255,255,255,0.93);
+  }
+
+  .fr-1 { background: #e14828; width: 100%; }
+  .fr-2 { background: #f0a500; width: 86%; }
+  .fr-3 { background: #1b3d6f; width: 72%; }
+  .fr-4 { background: #3aac6e; width: 58%; }
+  .fr-5 { background: #8e5cc0; width: 44%; }
+
+  /* ============================================================
+     SLIDE 3 – KEY ACQUISITION STRATEGIES
+     bg: #2e5fa5 (medium-dark blue)
+     title: white   cards: translucent white panels
+     circle check: #f0a500   body text: white
+     title text same as bg color (appears hidden/ghosted)
+  ============================================================ */
+  #s3 { background: #2e5fa5; }
+
+  #s3 .t {
+    position: absolute;
+    top: 2%;
+    left: 3.5%;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 7.8vw;
+    line-height: 1.0;
+  }
+
+  #s3 .grid {
+    position: absolute;
+    top: 37%;
+    left: 2.5%;
+    right: 2.5%;
+    bottom: 3%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 1.5%;
+  }
+
+  #s3 .sc {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    gap: 3%;
+    padding: 2.5% 3%;
+  }
+
+  #s3 .ck {
+    width: 9%;
+    aspect-ratio: 1;
+    min-width: 28px;
+    background: #f0a500;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  #s3 .ck svg {
+    width: 52%; height: 52%;
+  }
+
+  #s3 .st h3 {
+    font-family: Calibri, sans-serif;
+    font-weight: 700;
+    font-size: 1.3vw;
+    /* ghosted – same color as bg */
+    color: rgba(46,95,165,0.6);
+    margin-bottom: 2px;
+  }
+
+  #s3 .st p {
+    font-family: Calibri, sans-serif;
+    font-size: 1.2vw;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  /* ============================================================
+     SLIDE 4 – ACQUISITION SUCCESS METRICS
+     bg: #edf0f4  title: #1b3d6f
+     chart bg: white   bars: #f0a500
+     y-axis labels: grey   x-axis labels: #555
+     bar values above bar: dark  subtitle: #1b3d6f
+  ============================================================ */
+  #s4 { background: #edf0f4; }
+
+  #s4 .t {
+    position: absolute;
+    top: 2%;
+    left: 3.5%;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    color: #1b3d6f;
+    text-transform: uppercase;
+    font-size: 7.8vw;
+    line-height: 1.0;
+  }
+
+  #s4 .cbox {
+    position: absolute;
+    top: 30%;
+    left: 3%;
+    right: 3%;
+    bottom: 3%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 2% 3% 4% 1.5%;
+  }
+
+  #s4 .csub {
+    text-align: center;
+    font-family: Calibri, sans-serif;
+    font-size: 1.4vw;
+    color: #1b3d6f;
+    margin-bottom: 1.5%;
+  }
+
+  #s4 .carea {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #s4 .yax {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    width: 4.5%;
+    padding-right: 0.5%;
+    padding-bottom: 8%;
+    align-items: flex-end;
+  }
+  #s4 .yax span {
+    font-family: Calibri, sans-serif;
+    font-size: 0.85vw;
+    color: #999;
+    line-height: 1;
+  }
+
+  #s4 .barea {
+    flex: 1;
+    position: relative;
+  }
+
+  /* horizontal grid lines */
+  #s4 .glines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 8%;
+    display: flex; flex-direction: column-reverse;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  #s4 .gl {
+    width: 100%; height: 1px; background: #ddd;
+  }
+
+  /* x-axis bottom line */
+  #s4 .xline {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 8%;
+    height: 1.5px;
+    background: #333;
+  }
+
+  /* bars */
+  #s4 .brow {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 8%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 2%;
+  }
+
+  #s4 .bc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 18%;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  #s4 .bval {
+    font-family: Calibri, sans-serif;
+    font-size: 0.95vw;
+    font-weight: 700;
+    color: #333;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  #s4 .bar {
+    width: 65%;
+    background: #f0a500;
+    position: absolute;
+    bottom: 0;
+    transition: height 0.85s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  #s4 .blbl {
+    font-family: Calibri, sans-serif;
+    font-size: 1.05vw;
+    color: #555;
+    text-align: center;
+    position: absolute;
+    bottom: -7.5%;
+    white-space: nowrap;
+  }
+
+  /* x-labels area */
+  #s4 .xlbls {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0;
+    height: 8%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 2%;
+  }
+  #s4 .xlbl {
+    font-family: Calibri, sans-serif;
+    font-size: 1.05vw;
+    color: #555;
+    text-align: center;
+    width: 18%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1px;
+  }
+
+  /* ============================================================
+     NAVIGATION
+  ============================================================ */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .nb {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .nb:hover { background: #1b3d6f; }
+  .nc { font-family: Calibri, sans-serif; color: rgba(255,255,255,0.55); font-size: 13px; }
+  .ndots { display: flex; gap: 6px; margin-top: 9px; }
+  .nd {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.22); cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nd.on { background: #f0a500; }
+</style>
+</head>
+<body>
+
+<div class="slide-wrapper">
+
+  <!-- ======= SLIDE 1 ======= -->
+  <div class="slide active" id="s1">
+    <div class="t">ACQUISITION CHANNELS</div>
+    <div class="grid">
+      <div class="card"><h3>Paid Advertising</h3><p>Google Ads, Facebook, Instagram - targeted campaigns that convert prospects</p></div>
+      <div class="card"><h3>SEO Optimization</h3><p>Rank higher on search engines and attract qualified organic traffic</p></div>
+      <div class="card"><h3>Social Media</h3><p>Build engaged communities and turn followers into customers</p></div>
+      <div class="card"><h3>Content Marketing</h3><p>Attract leads with valuable content that showcases your expertise</p></div>
+      <div class="card"><h3>Email Campaigns</h3><p>Nurture prospects through personalized email sequences</p></div>
+      <div class="card"><h3>Referral Programs</h3><p>Turn happy customers into brand advocates and lead generators</p></div>
+    </div>
+  </div>
+
+  <!-- ======= SLIDE 2 ======= -->
+  <div class="slide" id="s2">
+    <div class="t">CUSTOMER ACQUISITION<br>FUNNEL</div>
+    <div class="funnel">
+      <div class="fr fr-1">
+        <div class="fl">AWARENESS</div>
+        <div class="fd">Attract potential customers through advertising, content, and SEO</div>
+      </div>
+      <div class="fr fr-2">
+        <div class="fl">INTEREST</div>
+        <div class="fd">Engage prospects with valuable content and compelling messaging</div>
+      </div>
+      <div class="fr fr-3">
+        <div class="fl">CONSIDERATION</div>
+        <div class="fd">Nurture leads with targeted campaigns and product information</div>
+      </div>
+      <div class="fr fr-4">
+        <div class="fl">INTENT</div>
+        <div class="fd">Convert warm leads with demos, trials, and special offers</div>
+      </div>
+      <div class="fr fr-5">
+        <div class="fl">PURCHASE</div>
+        <div class="fd">Close the sale with seamless checkout<br>and excellent support</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= SLIDE 3 ======= -->
+  <div class="slide" id="s3">
+    <div class="t">KEY ACQUISITION<br>STRATEGIES</div>
+    <div class="grid">
+      <div class="sc">
+        <div class="ck"><svg viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,15 16,5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="st"><h3>Laser-Targeted Ads</h3><p>Reach your ideal customers with precision targeting</p></div>
+      </div>
+      <div class="sc">
+        <div class="ck"><svg viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,15 16,5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="st"><h3>High-Converting Content</h3><p>Create content that educates and converts prospects</p></div>
+      </div>
+      <div class="sc">
+        <div class="ck"><svg viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,15 16,5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="st"><h3>Landing Page Mastery</h3><p>Design pages optimized for maximum conversions</p></div>
+      </div>
+      <div class="sc">
+        <div class="ck"><svg viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,15 16,5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="st"><h3>Smart Retargeting</h3><p>Re-engage visitors who didn't convert the first time</p></div>
+      </div>
+      <div class="sc">
+        <div class="ck"><svg viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,15 16,5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="st"><h3>Social Proof Power</h3><p>Leverage reviews and testimonials to build trust</p></div>
+      </div>
+      <div class="sc">
+        <div class="ck"><svg viewBox="0 0 20 20" fill="none"><polyline points="4,10 8,15 16,5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="st"><h3>Partnership Growth</h3><p>Strategic alliances to access new customer pools</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= SLIDE 4 ======= -->
+  <div class="slide" id="s4">
+    <div class="t">ACQUISITION SUCCESS<br>METRICS</div>
+    <div class="cbox">
+      <div class="csub">Average Improvement Across Key Metrics (First 90 Days)</div>
+      <div class="carea">
+        <div class="yax">
+          <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span>
+          <span>250</span><span>300</span><span>350</span><span>400</span><span>450</span>
+        </div>
+        <div class="barea">
+          <div class="glines">
+            <div class="gl"></div><div class="gl"></div><div class="gl"></div>
+            <div class="gl"></div><div class="gl"></div><div class="gl"></div>
+            <div class="gl"></div><div class="gl"></div><div class="gl"></div><div class="gl"></div>
+          </div>
+          <div class="xline"></div>
+          <div class="brow">
+            <div class="bc">
+              <span class="bval" id="v1" style="bottom:76.7%">34000'%'</span>
+              <div class="bar" id="b1" style="height:0"></div>
+            </div>
+            <div class="bc">
+              <span class="bval" id="v2" style="bottom:61.8%">27500'%'</span>
+              <div class="bar" id="b2" style="height:0"></div>
+            </div>
+            <div class="bc">
+              <span class="bval" id="v3" style="bottom:41.8%">18500'%'</span>
+              <div class="bar" id="b3" style="height:0"></div>
+            </div>
+            <div class="bc">
+              <span class="bval" id="v4" style="bottom:94.4%">42000'%'</span>
+              <div class="bar" id="b4" style="height:0"></div>
+            </div>
+          </div>
+          <div class="xlbls">
+            <div class="xlbl">Lead Volume</div>
+            <div class="xlbl">Conversion Rate</div>
+            <div class="xlbl">Cost Reduction</div>
+            <div class="xlbl">Customer Growth</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button class="nb" onclick="go(-1)">&#8592;</button>
+  <span class="nc" id="nc">1 / 4</span>
+  <button class="nb" onclick="go(1)">&#8594;</button>
+</div>
+<div class="ndots">
+  <div class="nd on" onclick="gt(0)"></div>
+  <div class="nd" onclick="gt(1)"></div>
+  <div class="nd" onclick="gt(2)"></div>
+  <div class="nd" onclick="gt(3)"></div>
+</div>
+
+<script>
+  let cur = 0, animated = false;
+  const SL = document.querySelectorAll('.slide');
+  const DT = document.querySelectorAll('.nd');
+
+  function gt(n) {
+    SL[cur].classList.remove('active');
+    DT[cur].classList.remove('on');
+    cur = ((n % 4) + 4) % 4;
+    SL[cur].classList.add('active');
+    DT[cur].classList.add('on');
+    document.getElementById('nc').textContent = (cur+1) + ' / 4';
+    if (cur === 3 && !animated) { animated = true; animBars(); }
+  }
+
+  function go(d) { gt(cur + d); }
+
+  function animBars() {
+    // max = 450 → heights as %
+    const bars = [
+      { id:'b1', pct: 340/450 * 100 },
+      { id:'b2', pct: 275/450 * 100 },
+      { id:'b3', pct: 185/450 * 100 },
+      { id:'b4', pct: 420/450 * 100 },
+    ];
+    bars.forEach((b, i) => {
+      setTimeout(() => {
+        document.getElementById(b.id).style.height = b.pct + '%';
+      }, i * 140);
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+</script>
+</body>
+</html>
